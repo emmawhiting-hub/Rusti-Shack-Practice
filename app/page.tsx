@@ -1,65 +1,95 @@
-import Image from "next/image";
+import Header from "./components/Header";
+import CartDrawer from "./components/CartDrawer";
+import ProductCard from "./components/ProductCard";
+
+const products = [
+  {
+    id: "mask",
+    name: "Snorkel Mask",
+    description:
+      "Crystal-clear tempered glass lens with a watertight silicone seal. See every coral and tropical fish in vivid detail.",
+    price: 34.99,
+    emoji: "🤿",
+    image:
+      "https://images.unsplash.com/photo-1524070600608-41d598325be8?fm=jpg&q=80&w=600&auto=format&fit=crop",
+    hasSizes: true,
+  },
+  {
+    id: "flippers",
+    name: "Flippers",
+    description:
+      "Lightweight, flexible fins designed for efficient propulsion. Perfect for snorkeling, swimming, or just messing around in the waves.",
+    price: 29.99,
+    emoji: "🏊",
+    image:
+      "https://images.unsplash.com/photo-1515459386663-33a27194bc2a?fm=jpg&q=80&w=600&auto=format&fit=crop",
+    hasSizes: true,
+  },
+  {
+    id: "sunscreen",
+    name: "Reef-Safe Sunscreen",
+    description:
+      "SPF 50+ mineral sunscreen that's gentle on your skin and safe for coral reefs. Water-resistant for up to 80 minutes.",
+    price: 14.99,
+    emoji: "☀️",
+    image:
+      "https://images.unsplash.com/photo-1698906821280-34072d3ac1be?fm=jpg&q=80&w=600&auto=format&fit=crop",
+    hasSizes: false,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <CartDrawer />
+
+      {/* Hero */}
+      <section
+        className="relative text-white py-24 px-6 text-center overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(135deg, #0369a1 0%, #0ea5e9 50%, #38bdf8 100%)",
+        }}
+      >
+        <div className="absolute bottom-0 left-0 right-0 h-16 opacity-20">
+          <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="w-full h-full">
+            <path
+              d="M0,30 C300,60 600,0 900,30 C1050,45 1150,20 1200,30 L1200,60 L0,60 Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+        <div className="relative max-w-2xl mx-auto">
+          <p className="text-sky-200 text-sm uppercase tracking-widest mb-3">
+            🌴 Dive into summer
+          </p>
+          <h2 className="text-5xl font-extrabold mb-4 leading-tight">
+            Gear Up for<br />the Ocean
+          </h2>
+          <p className="text-sky-100 text-lg">
+            Everything you need for a perfect day underwater — snorkel masks,
+            flippers, and reef-safe sunscreen.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Products */}
+      <main className="flex-1 max-w-6xl mx-auto px-6 py-16 w-full">
+        <h2 className="text-2xl font-bold text-sky-800 mb-8 text-center">
+          Our Products
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="bg-sky-800 text-sky-200 text-center py-6 text-sm">
+        <p>🌊 Rusti Shack Ocean Gear — Making waves since 2024</p>
+      </footer>
     </div>
   );
 }
