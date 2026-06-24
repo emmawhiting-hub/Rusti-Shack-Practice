@@ -1,9 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCart } from "../context/CartContext";
 
 export default function CartDrawer() {
   const { items, removeItem, updateQty, total, isOpen, setIsOpen } = useCart();
+  const router = useRouter();
 
   return (
     <>
@@ -100,7 +102,10 @@ export default function CartDrawer() {
                 ${total.toFixed(2)}
               </span>
             </div>
-            <button className="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition-colors">
+            <button
+              onClick={() => { setIsOpen(false); router.push("/checkout"); }}
+              className="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition-colors"
+            >
               Checkout
             </button>
           </div>
